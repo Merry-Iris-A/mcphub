@@ -6,6 +6,7 @@ import {
 } from '../services/oauthServerService.js';
 import { findOAuthClientById } from '../models/OAuth.js';
 import { loadSettings } from '../config/index.js';
+import config from '../config/index.js';
 import OAuth2Server from '@node-oauth/oauth2-server';
 import jwt from 'jsonwebtoken';
 import { JWT_SECRET } from '../config/jwt.js';
@@ -501,10 +502,11 @@ export const getProtectedResourceMetadata = async (req: Request, res: Response):
     const baseUrl =
       settings.systemConfig?.install?.baseUrl || `${req.protocol}://${req.get('host')}`;
     const allowedScopes = oauthConfig.allowedScopes || ['read', 'write'];
+    const protectedResource = `${baseUrl}${config.basePath || ''}/mcp`;
 
     // Return protected resource metadata according to RFC 9728
     res.json({
-      resource: baseUrl,
+      resource: protectedResource,
       authorization_servers: [baseUrl],
       scopes_supported: allowedScopes,
       bearer_methods_supported: ['header'],

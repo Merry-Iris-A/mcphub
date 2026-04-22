@@ -182,7 +182,14 @@ export const initRoutes = async (app: express.Application): Promise<void> => {
   app.post('/oauth/token', express.urlencoded({ extended: true }), postToken); // Public endpoint for token exchange
   app.get('/oauth/userinfo', getUserInfo); // Validates OAuth token
   app.get('/.well-known/oauth-authorization-server', getMetadata); // Public metadata endpoint
+  app.get('/.well-known/oauth-authorization-server/mcp', getMetadata); // Resource-scoped metadata endpoint
+  app.get('/.well-known/openid-configuration', getMetadata); // OIDC-compatible metadata alias
+  app.get('/.well-known/openid-configuration/mcp', getMetadata); // Resource-scoped OIDC alias
   app.get('/.well-known/oauth-protected-resource', getProtectedResourceMetadata); // Public protected resource metadata
+  app.get('/.well-known/oauth-protected-resource/mcp', getProtectedResourceMetadata); // Resource-scoped protected resource metadata
+  app.get('/mcp/.well-known/oauth-authorization-server', getMetadata); // ChatGPT probes metadata under the MCP resource path
+  app.get('/mcp/.well-known/openid-configuration', getMetadata); // OIDC-compatible alias under the MCP resource path
+  app.get('/mcp/.well-known/oauth-protected-resource', getProtectedResourceMetadata); // Protected resource metadata under the MCP resource path
 
   // RFC 7591 Dynamic Client Registration endpoints (public for registration)
   app.post('/oauth/register', registerClient); // Register new OAuth client
